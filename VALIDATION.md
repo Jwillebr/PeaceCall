@@ -14,10 +14,12 @@ Performed in the Windows development workspace:
 - Passed: isolated configuration-generator exercise with temporary fixtures. Confirmed addition of the reporting target, associated-domain generation, XML escaping, and rejection of HTTP, example/invalid/localhost hosts, credentials, and query strings. No network request or real report was sent.
 - Checked: no TODO, FIXME, forced `try!`, or `fatalError` placeholders in app/extension/core source.
 
-Prepared but **not run** here:
+Performed in GitHub Actions after publication to [Jwillebr/PeaceCall](https://github.com/Jwillebr/PeaceCall):
 
-- 15 Swift XCTest cases covering normalization, invalid numbers, ordering, personal precedence, duplicate inputs, schema validation, labels, local reports, and snapshot serialization.
-- Xcode project generation, simulator build, optional extension typecheck, signing, installation, and physical-device tests. Swift, Xcode, and xcodebuild are unavailable in this Windows environment.
-- GitHub Actions workflow. No GitHub repository was created or updated.
+- Passed: [Windows workflow](https://github.com/Jwillebr/PeaceCall/actions/runs/46194826368), including all 27 model tests and application syntax validation.
+- Passed: [native workflow](https://github.com/Jwillebr/PeaceCall/actions/runs/46194826406) on a hosted Mac: 15 Swift tests with zero failures, Xcode project generation, unsigned simulator compilation of the app and Call Directory extension, and optional reporting extension typecheck.
+- No Apple signing credentials were uploaded. Swift/Xcode still do not run locally on the Windows laptop; the native validation used GitHub's hosted macOS runner.
+
+Still **not performed**: signing, installation, physical iPhone tests, and carrier coverage verification.
 
 No carrier compatibility, spam-detection accuracy, report-delivery guarantee, App Store readiness, or Apple live-lookup approval has been established. Use the Mac build steps and device test checklist before distribution.

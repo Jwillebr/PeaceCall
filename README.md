@@ -6,7 +6,7 @@ To get the project from GitHub, run `git clone https://github.com/Jwillebr/Peace
 
 A native iPhone starter for a quieter phone, using SwiftUI, CallKit, and an optional IdentityLookupUI reporting extension. U.S./Canada first; iOS 17 or later. Working name only; availability has not been checked.
 
-**Status:** implementation and Xcode project specification prepared on Windows. Not compiled, signed, installed, or tested on an iPhone yet. No production spam database, hosted service, or Apple live-lookup approval is included. This is a development starter, not a released spam protection service.
+**Status:** source published at [Jwillebr/PeaceCall](https://github.com/Jwillebr/PeaceCall). GitHub Actions passed 27 Windows model tests and 15 native Swift tests. A hosted Mac successfully generated the Xcode project, built the app and Call Directory extension for the iOS simulator without signing, and typechecked the optional reporting extension. Signing, installation, and physical iPhone tests are still outstanding. No production spam database, reporting server, or Apple live-lookup approval is included. This is a development starter, not a released spam protection service.
 
 ## What this build implements
 
@@ -57,7 +57,7 @@ xcodebuild -project PeaceCall.xcodeproj -scheme PeaceCall \
   CODE_SIGNING_ALLOWED=NO build
 ```
 
-Simulator compilation is useful; cellular blocking needs a physical iPhone. A GitHub Actions workflow is supplied for a future repository but has not been executed here. Re-run project generation after adding files or changing project settings in the spec. App icon artwork, release privacy review, and App Store assets remain release work.
+Simulator compilation is useful; cellular blocking needs a physical iPhone. [GitHub Actions](https://github.com/Jwillebr/PeaceCall/actions) runs Windows validation and unsigned native builds on a hosted Mac; both initial workflows passed on November 28, 2026. Re-run project generation after adding files or changing project settings in the spec. App icon artwork, release privacy review, and App Store assets remain release work.
 
 ## Phone numbers and data
 
@@ -77,7 +77,7 @@ Apple's system reporting extension is initiated by the person from the Phone app
 
 ## Next development steps
 
-1. Build/sign on the Mac and complete device and carrier tests.
+1. Configure signing in a macOS build environment and complete physical iPhone and carrier tests. The unsigned simulator build already passes on GitHub's hosted Mac.
 2. Select a licensed, maintained U.S./Canadian reputation source and its correction/removal process. Prefer labels for uncertain numbers; require strong evidence and expiration for shared blocking decisions. Never promote an individual report directly into everyone's block list.
 3. Deploy a consent-based report receiver and enable the optional reporting extension using [docs/REPORTING.md](docs/REPORTING.md). Add authentication/abuse controls, retention/deletion, and delivery validation before accepting public reports.
 4. Add Apple's Live Caller ID Lookup extension and PIR service for fresh server-based lookups. This is not a plain REST request in the Call Directory callback. Follow Apple's relay onboarding/endpoint validation and privacy-preserving server protocol. A developer membership alone does not establish approval.
