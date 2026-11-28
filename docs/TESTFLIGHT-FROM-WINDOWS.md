@@ -110,7 +110,9 @@ gh workflow run testflight.yml --repo Jwillebr/PeaceCall --ref main -f upload=tr
 
 Or open **GitHub → PeaceCall → Actions → Sign and upload to TestFlight → Run workflow**. Select `main`; enable the upload checkbox when ready. Build numbers automatically change for each run/retry. This does not submit a public App Store release, invite external testers, or guarantee Apple processing succeeds. The workflow's default upload choice is off.
 
-The workflow uses `macos-26` and checks for Xcode/iOS SDK 26 or later. Its [first successful signed export](https://github.com/Jwillebr/PeaceCall/actions/runs/46200565330) verified the app and extension signatures, identifiers, and shared App Group. Uploading remains unverified until the App Store Connect API key and app record are configured. When upload is enabled, the workflow validates the binary with Apple's uploader before sending it.
+The workflow uses `macos-26` and checks for Xcode/iOS SDK 26 or later. Its [first successful signed export](https://github.com/Jwillebr/PeaceCall/actions/runs/46200565330) verified the app and extension signatures, identifiers, and shared App Group. The [successful upload run](https://github.com/Jwillebr/PeaceCall/actions/runs/46201676941) also passed Apple's validation and upload after the registered app record and encrypted API key were configured. Both targets explicitly declare iPhone-only support. Upload success does not by itself establish processing completion, tester assignment, or installation.
+
+The read-only `scripts/app-store-status.cjs` helper can check Apple processing and internal beta states from Windows. Supply the downloaded key's local path, Key ID, and Issuer ID through its `--key-file`, `--key-id`, and `--issuer` arguments. It does not print private keys or authorization tokens, change build state, or invite testers.
 
 ## 7. Install on your iPhone
 

@@ -41,4 +41,12 @@ Certificate setup progressed after that preparation: the Apple Distribution cert
 - Artifact `PeaceCall-signed-3-1` was retained for seven days. Temporary runner signing material was cleaned up successfully.
 - Upload was explicitly disabled for this validation run. App Store Connect upload/API key setup, Apple processing, TestFlight installation, and physical device/carrier behavior remain unverified.
 
+## First accepted App Store Connect upload
+
+- Verified the new team API key against the registered Peace Call app through Apple's API without displaying private key material or tokens. Stored upload credentials in encrypted GitHub repository secrets.
+- Apple's initial validation detected XcodeGen's target defaults enabling iPad support alongside portrait-only orientation settings. Corrected both targets to explicitly support iPhone only and added checks of resolved build settings and exported `UIDeviceFamily` values.
+- Passed: [upload run 46201676941](https://github.com/Jwillebr/PeaceCall/actions/runs/46201676941), including signing, IPA export, signature/App Group/device-family verification, Apple's binary validation, upload, and runner cleanup. Apple's uploader reported `VERIFY SUCCEEDED` and `UPLOAD SUCCEEDED` with no errors.
+- At the time of the first post-upload check, Apple had not yet exposed the new build in its builds API. Processing completion, internal tester assignment, TestFlight installation, and physical device/carrier behavior were not established by upload acceptance alone.
+- Added and exercised a read-only Windows App Store Connect status helper. Private keys stay outside the repository and authorization tokens are not logged.
+
 No carrier compatibility, spam-detection accuracy, report-delivery guarantee, App Store readiness, or Apple live-lookup approval has been established. Use the Mac build steps and device test checklist before distribution.

@@ -2,13 +2,13 @@
 
 **Using a Windows laptop? Start with [WINDOWS-START-HERE.md](WINDOWS-START-HERE.md).** Double-click `Start-PeaceCall.cmd` for the local simulator. It needs no Mac, account, package installation, or server. It simulates the blocking decisions; it cannot block real iPhone calls.
 
-**To sign and install on an iPhone from Windows**, follow [TestFlight setup](docs/TESTFLIGHT-FROM-WINDOWS.md). The GitHub-hosted Mac workflow has successfully signed and exported the app and extension. App Store Connect upload and internal TestFlight setup are still pending.
+**To sign and install on an iPhone from Windows**, follow [TestFlight setup](docs/TESTFLIGHT-FROM-WINDOWS.md). The GitHub-hosted Mac workflow has signed, exported, and uploaded the app and extension successfully. Internal TestFlight assignment and physical iPhone installation/testing remain the next steps.
 
 To get the project from GitHub, run `git clone https://github.com/Jwillebr/PeaceCall.git` or use **Code → Download ZIP** and extract it. Double-click `Run-40-Call-Simulation.cmd` to run the 40-call model directly (requires Node.js). The fictional demo produces 20 would-block decisions and 20 would-ring decisions with no personal overrides. Generated results stay in the ignored `artifacts/` folder.
 
 A native iPhone starter for a quieter phone, using SwiftUI, CallKit, and an optional IdentityLookupUI reporting extension. U.S./Canada first; iOS 17 or later. Working name only; availability has not been checked.
 
-**Status:** source published at [Jwillebr/PeaceCall](https://github.com/Jwillebr/PeaceCall). GitHub Actions passed 27 Windows model tests and 15 native Swift tests. A hosted Mac successfully generated the Xcode project, built the app and Call Directory extension, and typechecked the optional reporting extension. The [first signed IPA export](https://github.com/Jwillebr/PeaceCall/actions/runs/46200565330) also passed signature and App Group entitlement verification for both targets. App Store Connect upload, installation, and physical iPhone tests are still outstanding. No production spam database, reporting server, or Apple live-lookup approval is included. This is a development starter, not a released spam protection service.
+**Status:** source published at [Jwillebr/PeaceCall](https://github.com/Jwillebr/PeaceCall). GitHub Actions passed 27 Windows model tests and 15 native Swift tests. A hosted Mac successfully generated the Xcode project, built the app and Call Directory extension, and typechecked the optional reporting extension. The [successful upload run](https://github.com/Jwillebr/PeaceCall/actions/runs/46201676941) verified signatures, App Group entitlements, and iPhone-only device families, then passed Apple's binary validation and upload. Internal TestFlight assignment, installation, and physical iPhone tests remain outstanding. No production spam database, reporting server, or Apple live-lookup approval is included. This is a development starter, not a released spam protection service.
 
 ## What this build implements
 
@@ -79,7 +79,7 @@ Apple's system reporting extension is initiated by the person from the Phone app
 
 ## Next development steps
 
-1. Finish App Store Connect upload and internal TestFlight setup, then complete physical iPhone and carrier tests. Signing and IPA export already pass on GitHub's hosted Mac.
+1. Finish internal TestFlight setup, then complete physical iPhone and carrier tests. Signing, IPA export, Apple's upload validation, and upload already pass on GitHub's hosted Mac.
 2. Select a licensed, maintained U.S./Canadian reputation source and its correction/removal process. Prefer labels for uncertain numbers; require strong evidence and expiration for shared blocking decisions. Never promote an individual report directly into everyone's block list.
 3. Deploy a consent-based report receiver and enable the optional reporting extension using [docs/REPORTING.md](docs/REPORTING.md). Add authentication/abuse controls, retention/deletion, and delivery validation before accepting public reports.
 4. Add Apple's Live Caller ID Lookup extension and PIR service for fresh server-based lookups. This is not a plain REST request in the Call Directory callback. Follow Apple's relay onboarding/endpoint validation and privacy-preserving server protocol. A developer membership alone does not establish approval.
