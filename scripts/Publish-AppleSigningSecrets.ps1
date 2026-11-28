@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$CertificatePath,
-    [Parameter(Mandatory)][string]$AppProfilePath,
-    [Parameter(Mandatory)][string]$ExtensionProfilePath,
+    [string]$AppProfilePath,
+    [string]$ExtensionProfilePath,
     [string]$ApiKeyPath,
     [string]$ApiKeyId,
     [string]$ApiIssuerId
@@ -11,7 +11,8 @@ $peaceCallRepository = 'Jwillebr/PeaceCall'
 $peaceCallSigningDirectory = Join-Path $env:LOCALAPPDATA 'PeaceCall\Signing'
 $peaceCallOpenSSL = @('C:\Program Files\OpenSSL-Win64\bin\openssl.exe', 'C:\Program Files\Git\usr\bin\openssl.exe') | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 if (-not $peaceCallOpenSSL) { throw 'OpenSSL not found.' }
-foreach ($peaceCallInputFile in @($CertificatePath, $AppProfilePath, $ExtensionProfilePath)) { if (-not (Test-Path -LiteralPath $peaceCallInputFile -PathType Leaf)) { throw 'A specified signing input file is missing.' } }
+if ([bool]$AppProfilePath -ne [bool]$ExtensionProfilePath) { throw 'Supply both app and extension profiles together, or omit both until they are created.' }
+foreach ($peaceCallInputFile in (@($CertificatePath, $AppProfilePath, $ExtensionProfilePath) | Where-Object { $_ })) { if (-not (Test-Path -LiteralPath $peaceCallInputFile -PathType Leaf)) { throw 'A specified signing input file is missing.' } }
 if ($ApiKeyPath -and (-not (Test-Path -LiteralPath $ApiKeyPath -PathType Leaf) -or $ApiKeyId -notmatch '^[A-Z0-9]{10}$' -or $ApiIssuerId -notmatch '^[0-9a-fA-F-]{36}$')) { throw 'A valid API key file, 10-character key ID, and issuer UUID are required together.' }
 Add-Type -AssemblyName System.Security
 $peaceCallPasswordFile = Join-Path $peaceCallSigningDirectory 'distribution-password.dpapi'
@@ -48,8 +49,10 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'The certificate does not match the locally generated private key, or P12 export failed.' }
     Set-PeaceCallSecret 'APPLE_DISTRIBUTION_P12_BASE64' ([Convert]::ToBase64String([IO.File]::ReadAllBytes($peaceCallP12)))
     Set-PeaceCallSecret 'APPLE_DISTRIBUTION_P12_PASSWORD' $peaceCallSecret
-    Set-PeaceCallSecret 'APPLE_APP_PROFILE_BASE64' ([Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $AppProfilePath))))
-    Set-PeaceCallSecret 'APPLE_EXTENSION_PROFILE_BASE64' ([Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $ExtensionProfilePath))))
+    if ($AppProfilePath) {
+        Set-PeaceCallSecret 'APPLE_APP_PROFILE_BASE64' ([Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $AppProfilePath))))
+        Set-PeaceCallSecret 'APPLE_EXTENSION_PROFILE_BASE64' ([Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $ExtensionProfilePath))))
+    }
     if ($ApiKeyPath) {
         Set-PeaceCallSecret 'ASC_PRIVATE_KEY_BASE64' ([Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $ApiKeyPath))))
         Set-PeaceCallSecret 'ASC_KEY_ID' $ApiKeyId

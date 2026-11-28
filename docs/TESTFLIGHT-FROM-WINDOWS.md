@@ -66,6 +66,8 @@ In [App Store Connect](https://appstoreconnect.apple.com/):
 
 ## 5. Store signing inputs in GitHub encrypted secrets
 
+The certificate can be stored first by running the helper with only `-CertificatePath`. Add both profile paths once Apple has issued them. Supplying only one profile is rejected. No signing build can proceed until both profiles are present.
+
 The helper accepts local file paths. It decrypts the local key password only in memory, packages the certificate/key as a password-protected `.p12`, then sends values to GitHub's encrypted repository Actions secrets through stdin. No values are placed in command-line arguments, source files, or chat. Use your real download filenames:
 
 ```powershell
