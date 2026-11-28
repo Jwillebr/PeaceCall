@@ -12,3 +12,12 @@ jobs:
         run: node --test windows/tests/engine.test.cjs
       - name: Check browser application syntax
         run: node --check windows/app.js
+      - name: Parse Windows signing helper scripts
+        shell: pwsh
+        run: |
+          foreach ($file in @('scripts/New-AppleSigningRequest.ps1', 'scripts/Publish-AppleSigningSecrets.ps1')) {
+            $parseTokens = $null
+            $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $file), [ref]$parseTokens, [ref]$parseErrors) | Out-Null
+            if ($parseErrors.Count) { throw ($parseErrors | Out-String) }
+          }

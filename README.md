@@ -2,6 +2,8 @@
 
 **Using a Windows laptop? Start with [WINDOWS-START-HERE.md](WINDOWS-START-HERE.md).** Double-click `Start-PeaceCall.cmd` for the local simulator. It needs no Mac, account, package installation, or server. It simulates the blocking decisions; it cannot block real iPhone calls.
 
+**To sign and install on an iPhone from Windows**, follow [TestFlight setup](docs/TESTFLIGHT-FROM-WINDOWS.md). A manually started GitHub-hosted Mac workflow is prepared; the first signed upload still requires Apple-issued signing credentials and internal TestFlight setup.
+
 To get the project from GitHub, run `git clone https://github.com/Jwillebr/PeaceCall.git` or use **Code → Download ZIP** and extract it. Double-click `Run-40-Call-Simulation.cmd` to run the 40-call model directly (requires Node.js). The fictional demo produces 20 would-block decisions and 20 would-ring decisions with no personal overrides. Generated results stay in the ignored `artifacts/` folder.
 
 A native iPhone starter for a quieter phone, using SwiftUI, CallKit, and an optional IdentityLookupUI reporting extension. U.S./Canada first; iOS 17 or later. Working name only; availability has not been checked.

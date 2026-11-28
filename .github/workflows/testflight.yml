@@ -1,0 +1,82 @@
+name: Sign and upload to TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload the signed build to App Store Connect for TestFlight
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: peace-call-testflight
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-26
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check configuration before using signing material
+        env:
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          PEACE_CALL_BUNDLE_ID: ${{ vars.PEACE_CALL_BUNDLE_ID }}
+          PEACE_CALL_APP_GROUP: ${{ vars.PEACE_CALL_APP_GROUP }}
+          APPLE_DISTRIBUTION_P12_BASE64: ${{ secrets.APPLE_DISTRIBUTION_P12_BASE64 }}
+          APPLE_DISTRIBUTION_P12_PASSWORD: ${{ secrets.APPLE_DISTRIBUTION_P12_PASSWORD }}
+          APPLE_APP_PROFILE_BASE64: ${{ secrets.APPLE_APP_PROFILE_BASE64 }}
+          APPLE_EXTENSION_PROFILE_BASE64: ${{ secrets.APPLE_EXTENSION_PROFILE_BASE64 }}
+          ASC_PRIVATE_KEY_BASE64: ${{ secrets.ASC_PRIVATE_KEY_BASE64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          UPLOAD_TO_TESTFLIGHT: ${{ inputs.upload }}
+        run: python3 scripts/ios_signing.py preflight
+      - name: Check Xcode and validate release configuration tests
+        run: |
+          xcodebuild -version
+          python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+          python3 scripts/ios_signing.py check-sdk
+          swift test
+      - name: Install project generator
+        run: brew install xcodegen
+      - name: Install temporary signing identity and generate manual signing configuration
+        env:
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          PEACE_CALL_BUNDLE_ID: ${{ vars.PEACE_CALL_BUNDLE_ID }}
+          PEACE_CALL_APP_GROUP: ${{ vars.PEACE_CALL_APP_GROUP }}
+          APPLE_DISTRIBUTION_P12_BASE64: ${{ secrets.APPLE_DISTRIBUTION_P12_BASE64 }}
+          APPLE_DISTRIBUTION_P12_PASSWORD: ${{ secrets.APPLE_DISTRIBUTION_P12_PASSWORD }}
+          APPLE_APP_PROFILE_BASE64: ${{ secrets.APPLE_APP_PROFILE_BASE64 }}
+          APPLE_EXTENSION_PROFILE_BASE64: ${{ secrets.APPLE_EXTENSION_PROFILE_BASE64 }}
+        run: python3 scripts/ios_signing.py prepare
+      - name: Generate signed Xcode project and archive
+        run: |
+          xcodegen generate --spec project.signing.generated.json
+          xcodebuild -project PeaceCall.xcodeproj -scheme PeaceCall -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/PeaceCall.xcarchive" archive
+      - name: Export and verify signed IPA
+        run: |
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/PeaceCall.xcarchive" \
+            -exportPath "$RUNNER_TEMP/PeaceCallExport" -exportOptionsPlist "$RUNNER_TEMP/peace-call-signing/ExportOptions.plist"
+          python3 scripts/ios_signing.py verify
+      - name: Retain signed build for seven days
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: PeaceCall-signed-${{ github.run_number }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/PeaceCallExport/*.ipa
+          if-no-files-found: error
+          retention-days: 7
+      - name: Validate and upload to App Store Connect
+        if: inputs.upload
+        env:
+          ASC_PRIVATE_KEY_BASE64: ${{ secrets.ASC_PRIVATE_KEY_BASE64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: python3 scripts/ios_signing.py upload
+      - name: Remove temporary signing material
+        if: always()
+        run: python3 scripts/ios_signing.py cleanup

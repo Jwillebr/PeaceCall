@@ -19,3 +19,10 @@ node_modules/
 *.pfx
 *.mobileprovision
 *.provisionprofile
+*.key
+.signing/
+project.signing.generated.json
+*.pem
+*.dpapi
+__pycache__/
+*.pyc

@@ -13,6 +13,7 @@
       "sources": ["App", "Core", "Shared", { "path": "Config/PrivacyInfo.xcprivacy", "buildPhase": "resources" }],
       "settings": { "base": {
         "PRODUCT_BUNDLE_IDENTIFIER": "$(PEACE_CALL_BUNDLE_ID)",
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "INFOPLIST_FILE": "Config/App-Info.plist",
         "CODE_SIGN_ENTITLEMENTS": "Config/Shared.entitlements"
       } },
