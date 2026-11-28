@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Peace Call · Windows development lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="engine.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">P</span><span>Peace Call<span class="brand-sub">WINDOWS DEVELOPMENT LAB</span></span></a>
+      <span class="local-badge"><span aria-hidden="true">●</span> Local browser prototype</span>
+    </header>
+    <div class="boundary">Simulation only. This Windows prototype does not monitor or block real iPhone calls.</div>
+    <div id="storage-warning" class="notice warning" role="status" hidden></div>
+    <div id="message" class="notice" role="status" hidden></div>
+    <div id="error" class="notice error" role="alert" hidden></div>
+    <nav class="tabs" aria-label="Workspace">
+      <button type="button" class="tab active" data-panel="simulation" aria-pressed="true">Call simulator</button>
+      <button type="button" class="tab" data-panel="numbers" aria-pressed="false">My numbers</button>
+      <button type="button" class="tab" data-panel="reports" aria-pressed="false">Local reports</button>
+      <button type="button" class="tab" data-panel="data" aria-pressed="false">Lists & data</button>
+    </nav>
+    <main id="main">
+      <section id="simulation-panel" class="panel">
+        <div class="intro"><div><span class="eyebrow">TEST BEFORE THE PHONE</span><h1>Your phone.<br>Your peace.</h1><p>Try the decisions behind a quieter phone, right here on Windows.</p></div><label class="switch-label"><input id="protection" type="checkbox" checked><span>Simulated protection</span></label></div>
+        <div class="sim-layout">
+          <div class="surface">
+            <div class="section-heading"><h2>Incoming call</h2><span class="tag">Fictional test scenarios</span></div>
+            <form id="call-form" class="stack">
+              <label>Scenario<select id="scenario"><option value="known">Known demo number</option><option value="label">Demo caller label</option><option value="new">New / rotated number</option><option value="hidden">Hidden caller ID</option><option value="custom">Enter a test number</option></select></label>
+              <label>Phone number<input id="incoming" type="tel" value="+12125550100" autocomplete="off" spellcheck="false"></label>
+              <div class="actions"><button class="primary" type="submit">Simulate call</button><button id="sample" type="button">Run 40-call sample</button></div>
+            </form>
+            <div class="result" id="result" aria-live="polite"><span class="eyebrow">DECISION PREVIEW</span><h3 id="result-title">Would ring · unclassified</h3><p id="result-detail"></p><span id="result-match" class="result-match"></span></div>
+            <p class="fine-print" id="sample-note">Sample: 20 known-demo calls, 8 label-demo calls, and 12 numbers outside the demo list. Synthetic inputs, not an accuracy benchmark.</p>
+          </div>
+          <aside class="surface companion">
+            <span class="eyebrow">YOUR LOADED LIST</span><h2 id="feed-status">Start with a clean slate.</h2><p id="feed-description">No reputation list installed. Add a number or load the fictional demo to try blocking.</p>
+            <div class="list-stats"><div><strong id="rule-blocks">0</strong><span>Blocking entries</span></div><div><strong id="rule-labels">0</strong><span>Caller labels</span></div></div>
+            <button id="demo" type="button">Load fictional demo</button>
+            <hr><h3>Try a personal exception</h3><p>Add <span class="number">+12125550100</span> under My numbers with “Allow in Peace Call.” It will override the demo block.</p>
+            <p class="fine-print">A personal exception affects Peace Call only. It cannot override a carrier, another app, or iPhone settings.</p>
+          </aside>
+        </div>
+        <div class="metrics" aria-live="polite"><div><span>Simulated calls</span><strong id="total">0</strong></div><div><span>Would block</span><strong id="blocked">0</strong></div><div><span>Would ring</span><strong id="rang">0</strong></div></div>
+        <section class="surface history"><div class="section-heading"><h2>Recent simulated calls</h2><button id="clear-history" type="button" class="quiet">Clear simulation history</button></div><p id="history-empty" class="empty">No simulated calls yet. Start with one call or the 40-call sample.</p><ol id="history" class="history-list"></ol></section>
+      </section>
+      <section id="numbers-panel" class="panel" hidden>
+        <div class="page-heading"><span class="eyebrow">YOU SET THE RULES</span><h1>My numbers</h1><p>Personal choices override matching imported entries.</p></div>
+        <div class="surface"><form id="rule-form" class="rule-form"><label>Phone number<input id="rule-number" type="tel" required placeholder="(212) 555-0100" autocomplete="off"></label><label>Action<select id="rule-action"><option value="block">Block</option><option value="identify">Label only</option><option value="allow">Allow in Peace Call</option></select></label><label>Caller label<input id="rule-label" required maxlength="60" value="Personal caller"></label><button class="primary" type="submit">Save choice</button></form><p class="fine-print">10 digits for U.S./Canada; + and country code elsewhere. Short codes, extensions, and hidden IDs are unsupported.</p></div>
+        <div class="surface"><h2>Personal choices</h2><p id="rules-empty" class="empty">No personal choices saved.</p><ul id="rules" class="records"></ul><p class="fine-print">Shows up to 200 choices; the full list is included in exports. Removing a choice restores any matching imported rule. Use Allow to exempt an imported number.</p></div>
+      </section>
+      <section id="reports-panel" class="panel" hidden>
+        <div class="page-heading"><span class="eyebrow">PRIVATE BY DEFAULT</span><h1>Local reports</h1><p>Manual notes saved in this browser. Nothing is sent to a carrier or regulator.</p></div>
+        <div class="surface"><form id="report-form" class="stack"><div class="two-fields"><label>Phone number<input id="report-number" type="tel" required placeholder="(212) 555-0100" autocomplete="off"></label><label>Reason<select id="report-reason"><option>Robocall</option><option>Suspected scam</option><option>Unwanted marketing</option><option>Other unwanted call</option></select></label></div><label class="check-label"><input id="report-block" type="checkbox"><span>Also add a personal block rule</span></label><div class="actions"><button type="submit" class="primary">Save local report</button><button id="use-last" type="button">Use last simulated number</button></div></form><p class="fine-print">Caller ID can be spoofed. A report is not proof that the number’s owner made a call. Saving a report alone does not create a block.</p></div>
+        <div class="surface"><div class="section-heading"><h2>Saved reports <span id="report-count" class="tag">0</span></h2><button id="export-reports" type="button">Export reports</button></div><p id="reports-empty" class="empty">No local reports saved.</p><ul id="reports" class="records"></ul><p class="fine-print">Shows the latest 100 reports. Export includes the full saved history, up to 5,000 reports.</p></div>
+      </section>
+      <section id="data-panel" class="panel" hidden>
+        <div class="page-heading"><span class="eyebrow">YOUR DATA, YOUR CHOICE</span><h1>Lists & data</h1><p>All operations happen locally. No account, server, or paid software needed.</p></div>
+        <div class="surface stack"><h2>Reputation list</h2><p id="source-detail">No imported list.</p><div class="actions"><button id="import-feed" type="button">Import reputation JSON</button><button id="export-feed" type="button">Export reputation JSON</button><button id="remove-feed" type="button" class="quiet">Remove imported list</button></div><input id="feed-file" type="file" accept="application/json,.json" hidden><p class="fine-print">Review before replacing a list. Only import sources you trust. The fictional demo provides no real spam intelligence.</p></div>
+        <div class="surface stack"><h2>Back up your workspace</h2><div class="actions"><button id="export-snapshot" type="button">Export rules & reports</button><button id="import-snapshot" type="button">Restore rules & reports</button><button id="recover" type="button" hidden>Export unreadable saved data</button></div><input id="snapshot-file" type="file" accept="application/json,.json" hidden><p class="fine-print">This JSON contains private phone numbers and notes. Browser data stays in this browser profile, not the project folder. Clearing browser data, moving the folder, or switching browsers can affect access. Export a backup to keep a portable copy. Imports/exports use the native starter’s snapshot format; iPhone restore support is future work.</p></div>
+        <div class="surface stack"><h2>Windows now. iPhone later.</h2><p>The simulator uses a JavaScript model of the native rules. It does not execute the Swift extension or verify carrier behavior. No browser application can provide this project’s native iPhone blocking extension.</p><p>A real iPhone release still needs Apple’s macOS build tools. A hosted Mac could provide that later without using your wife’s computer; no cloud account, build service, or subscription has been set up.</p><button id="reset" type="button" class="danger">Delete all local workspace data…</button></div>
+      </section>
+    </main>
+    <footer><span>Peace Call · Windows prototype</span><span id="save-status">Saved in this browser</span></footer>
+  </div>
+  <dialog id="review-dialog"><form method="dialog" class="stack"><span class="eyebrow">REVIEW BEFORE APPLYING</span><h2 id="review-title">Replace reputation list?</h2><p id="review-detail"></p><p id="review-warning" class="fine-print"></p><div class="actions"><button value="cancel">Cancel</button><button id="review-confirm" value="apply" class="primary">Apply</button></div></form></dialog>
+</body>
+</html>

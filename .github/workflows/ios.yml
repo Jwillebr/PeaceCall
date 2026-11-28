@@ -1,0 +1,17 @@
+name: Validate iOS starter
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test number validation and blocking policy
+        run: swift test
+      - name: Install project generator
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate --spec project.json
+      - name: Build app and Call Directory extension
+        run: xcodebuild -project PeaceCall.xcodeproj -scheme PeaceCall -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+      - name: Typecheck optional reporting extension
+        run: xcrun swiftc -typecheck -target arm64-apple-ios17.0-simulator -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" Reporting/ReportingViewController.swift

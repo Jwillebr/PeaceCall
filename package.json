@@ -1,0 +1,12 @@
+{
+  "name": "peace-call-development",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Windows-first local call-decision prototype and native iPhone starter",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "simulate": "node windows/run-simulation.cjs",
+    "test": "node --test windows/tests/engine.test.cjs",
+    "test:browser": "node windows/tests/browser-smoke.cjs"
+  }
+}

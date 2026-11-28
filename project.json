@@ -1,0 +1,35 @@
+{
+  "name": "PeaceCall",
+  "options": { "minimumXcodeGenVersion": "2.42.0", "deploymentTarget": { "iOS": "17.0" } },
+  "configFiles": { "Debug": "Config/Base.xcconfig", "Release": "Config/Base.xcconfig" },
+  "settings": { "base": {
+    "SWIFT_VERSION": "5.0", "CODE_SIGN_STYLE": "Automatic",
+    "CURRENT_PROJECT_VERSION": "1", "MARKETING_VERSION": "0.1.0",
+    "TARGETED_DEVICE_FAMILY": "1", "IPHONEOS_DEPLOYMENT_TARGET": "17.0"
+  } },
+  "targets": {
+    "PeaceCall": {
+      "type": "application", "platform": "iOS",
+      "sources": ["App", "Core", "Shared", { "path": "Config/PrivacyInfo.xcprivacy", "buildPhase": "resources" }],
+      "settings": { "base": {
+        "PRODUCT_BUNDLE_IDENTIFIER": "$(PEACE_CALL_BUNDLE_ID)",
+        "INFOPLIST_FILE": "Config/App-Info.plist",
+        "CODE_SIGN_ENTITLEMENTS": "Config/Shared.entitlements"
+      } },
+      "dependencies": [{ "target": "CallDirectory", "embed": true }]
+    },
+    "CallDirectory": {
+      "type": "app-extension", "platform": "iOS",
+      "sources": ["CallDirectory", "Core", "Shared"],
+      "settings": { "base": {
+        "PRODUCT_BUNDLE_IDENTIFIER": "$(PEACE_CALL_BUNDLE_ID).CallDirectory",
+        "INFOPLIST_FILE": "Config/CallDirectory-Info.plist",
+        "CODE_SIGN_ENTITLEMENTS": "Config/Shared.entitlements",
+        "APPLICATION_EXTENSION_API_ONLY": "YES", "SKIP_INSTALL": "YES"
+      } }
+    }
+  },
+  "schemes": {
+    "PeaceCall": { "build": { "targets": { "PeaceCall": "all" } }, "run": { "config": "Debug" }, "archive": { "config": "Release" } }
+  }
+}

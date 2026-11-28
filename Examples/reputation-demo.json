@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "source": "Fictional demonstration — not a real spam database",
+  "updatedAt": "2026-11-28T00:00:00Z",
+  "rules": [
+    { "number": "+12125550100", "action": "block", "label": "Demo blocked caller" },
+    { "number": "+14165550100", "action": "identify", "label": "Demo caller label" }
+  ]
+}

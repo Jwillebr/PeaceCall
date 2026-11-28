@@ -1,0 +1,5 @@
+// Override these values in Local.xcconfig. Never put Apple credentials in this file.
+PEACE_CALL_BUNDLE_ID = com.example.PeaceCall
+PEACE_CALL_APP_GROUP = group.$(PEACE_CALL_BUNDLE_ID)
+DEVELOPMENT_TEAM =
+#include? "Local.xcconfig"
