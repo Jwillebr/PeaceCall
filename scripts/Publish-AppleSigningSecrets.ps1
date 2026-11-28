@@ -45,7 +45,9 @@ try {
     $env:PEACE_CALL_OPENSSL_PASSPHRASE = $peaceCallSecret
     & $peaceCallOpenSSL x509 -inform DER -in $CertificatePath -out $peaceCallCertificate
     if ($LASTEXITCODE -ne 0) { throw 'Expected the Apple Distribution .cer downloaded from Apple.' }
-    & $peaceCallOpenSSL pkcs12 -export -in $peaceCallCertificate -inkey $peaceCallPrivateKey -passin env:PEACE_CALL_OPENSSL_PASSPHRASE -passout env:PEACE_CALL_OPENSSL_PASSPHRASE -out $peaceCallP12 -name 'Peace Call Apple Distribution'
+    # Apple's security import requires this interoperable PKCS#12 encoding.
+    # The original local PEM remains encrypted with its existing strong passphrase.
+    & $peaceCallOpenSSL pkcs12 -export -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1 -in $peaceCallCertificate -inkey $peaceCallPrivateKey -passin env:PEACE_CALL_OPENSSL_PASSPHRASE -passout env:PEACE_CALL_OPENSSL_PASSPHRASE -out $peaceCallP12 -name 'Peace Call Apple Distribution'
     if ($LASTEXITCODE -ne 0) { throw 'The certificate does not match the locally generated private key, or P12 export failed.' }
     Set-PeaceCallSecret 'APPLE_DISTRIBUTION_P12_BASE64' ([Convert]::ToBase64String([IO.File]::ReadAllBytes($peaceCallP12)))
     Set-PeaceCallSecret 'APPLE_DISTRIBUTION_P12_PASSWORD' $peaceCallSecret
