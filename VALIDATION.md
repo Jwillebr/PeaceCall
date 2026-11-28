@@ -22,4 +22,13 @@ Performed in GitHub Actions after publication to [Jwillebr/PeaceCall](https://gi
 
 Still **not performed**: signing, installation, physical iPhone tests, and carrier coverage verification.
 
+## TestFlight preparation
+
+- Apple Team ID and proposed app/extension/App Group identifiers are configured as GitHub repository variables. These are public identifiers, not signing credentials.
+- A public CSR and matching encrypted private key were generated on the Windows laptop outside the OneDrive repository. The random passphrase is protected for the current Windows user with DPAPI. The private key and passphrase were not uploaded to Git or chat.
+- Passed: 12 unit tests for signing configuration and profile validation, both locally and on the [updated hosted Mac run](https://github.com/Jwillebr/PeaceCall/actions/runs/46195892402).
+- Passed: updated SDK compatibility check, 15 Swift tests, simulator build, reporting typecheck, and an unsigned Release device archive with the 1024px app icon on that hosted Mac run.
+- Passed: [updated Windows workflow](https://github.com/Jwillebr/PeaceCall/actions/runs/46195892403), including the 27 model tests and signing-helper syntax checks. The subsequent secret-input helper adjustment also passed local PowerShell parsing; it sends secret values through stdin without a trailing newline.
+- Prepared: manually dispatched signing/export/upload workflow with temporary runner keychain, two explicit distribution profiles, exported signature/entitlement validation, optional App Store Connect upload, and cleanup. Actual certificate import, signed archive/export, upload, Apple processing, and TestFlight installation are **not verified yet** because the Apple-issued signing credentials have not been supplied.
+
 No carrier compatibility, spam-detection accuracy, report-delivery guarantee, App Store readiness, or Apple live-lookup approval has been established. Use the Mac build steps and device test checklist before distribution.

@@ -22,8 +22,22 @@ $peaceCallProtected = [IO.File]::ReadAllBytes($peaceCallPasswordFile)
 $peaceCallSecret = [Text.Encoding]::UTF8.GetString([Security.Cryptography.ProtectedData]::Unprotect($peaceCallProtected, $null, [Security.Cryptography.DataProtectionScope]::CurrentUser))
 $peaceCallOldPass = $env:PEACE_CALL_OPENSSL_PASSPHRASE
 function Set-PeaceCallSecret([string]$Name, [string]$Value) {
-    $Value | & gh secret set $Name --repo $peaceCallRepository
-    if ($LASTEXITCODE -ne 0) { throw ('Could not store GitHub secret: ' + $Name) }
+    $peaceCallGh = (Get-Command gh -ErrorAction Stop).Source
+    $peaceCallProcessInfo = [Diagnostics.ProcessStartInfo]::new()
+    $peaceCallProcessInfo.FileName = $peaceCallGh
+    $peaceCallProcessInfo.Arguments = 'secret set ' + $Name + ' --repo ' + $peaceCallRepository
+    $peaceCallProcessInfo.UseShellExecute = $false
+    $peaceCallProcessInfo.CreateNoWindow = $true
+    $peaceCallProcessInfo.RedirectStandardInput = $true
+    $peaceCallProcess = [Diagnostics.Process]::new()
+    $peaceCallProcess.StartInfo = $peaceCallProcessInfo
+    try {
+        $null = $peaceCallProcess.Start()
+        $peaceCallProcess.StandardInput.Write($Value)
+        $peaceCallProcess.StandardInput.Close()
+        $peaceCallProcess.WaitForExit()
+        if ($peaceCallProcess.ExitCode -ne 0) { throw ('Could not store GitHub secret: ' + $Name) }
+    } finally { $peaceCallProcess.Dispose() }
     Write-Output ('Stored encrypted GitHub secret: ' + $Name)
 }
 try {
