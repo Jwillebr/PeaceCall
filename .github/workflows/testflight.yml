@@ -56,6 +56,7 @@ jobs:
       - name: Generate signed Xcode project and archive
         run: |
           xcodegen generate --spec project.signing.generated.json
+          python3 scripts/ios_signing.py check-project
           xcodebuild -project PeaceCall.xcodeproj -scheme PeaceCall -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/PeaceCall.xcarchive" archive
       - name: Export and verify signed IPA

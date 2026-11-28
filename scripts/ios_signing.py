@@ -157,14 +157,37 @@ def prepare():
         "CURRENT_PROJECT_VERSION": build_number(os.environ["GITHUB_RUN_NUMBER"], os.environ["GITHUB_RUN_ATTEMPT"]),
         "OTHER_CODE_SIGN_FLAGS": "--keychain " + shlex.quote(str(keychain))})
     for target, (_, uuid, _) in zip(["PeaceCall", "CallDirectory"], profiles):
-        spec["targets"][target]["settings"]["base"]["PROVISIONING_PROFILE_SPECIFIER"] = uuid
+        # XcodeGen's application defaults include a device-specific development
+        # identity. Override it at each target, where it otherwise shadows the
+        # distribution identity inherited from project settings.
+        spec["targets"][target]["settings"]["base"].update({
+            "PROVISIONING_PROFILE_SPECIFIER": uuid, "CODE_SIGN_STYLE": "Manual",
+            "DEVELOPMENT_TEAM": team, "CODE_SIGN_IDENTITY": identity,
+            "CODE_SIGN_IDENTITY[sdk=iphoneos*]": identity})
     (ROOT / "project.signing.generated.json").write_text(json.dumps(spec, indent=2))
     options = {"method": "app-store-connect", "teamID": team, "signingStyle": "manual",
         "signingCertificate": identity, "provisioningProfiles": {identifier: uuid for identifier, uuid, _ in profiles},
         "manageAppVersionAndBuildNumber": False, "stripSwiftSymbols": True, "uploadSymbols": True}
     (folder / "ExportOptions.plist").write_bytes(plistlib.dumps(options))
-    (folder / "expected.json").write_text(json.dumps({"team": team, "bundle": bundle, "group": group}))
+    (folder / "expected.json").write_text(json.dumps({"team": team, "bundle": bundle, "group": group,
+        "identity": identity, "profiles": {identifier: uuid for identifier, uuid, _ in profiles}}))
     print("App and extension signing profiles validated; temporary signing configuration prepared.")
+
+
+def check_project():
+    expected = json.loads((temporary() / "expected.json").read_text())
+    for target, bundle in [("PeaceCall", expected["bundle"]), ("CallDirectory", expected["bundle"] + ".CallDirectory")]:
+        data = command("xcodebuild", "-project", ROOT / "PeaceCall.xcodeproj", "-target", target,
+                       "-configuration", "Release", "-sdk", "iphoneos", "-showBuildSettings", "-json", capture=True)
+        entries = json.loads(data)
+        settings = next(item["buildSettings"] for item in entries if item["target"] == target)
+        required = {"CODE_SIGN_STYLE": "Manual", "CODE_SIGN_IDENTITY": expected["identity"],
+                    "DEVELOPMENT_TEAM": expected["team"], "PRODUCT_BUNDLE_IDENTIFIER": bundle,
+                    "PROVISIONING_PROFILE_SPECIFIER": expected["profiles"][bundle]}
+        for key, value in required.items():
+            if settings.get(key) != value:
+                raise ValueError("Resolved " + key + " is incorrect for target " + target)
+    print("Resolved Release/device signing settings validated for both targets.")
 
 
 def ipa_path():
@@ -229,7 +252,7 @@ def cleanup():
 
 if __name__ == "__main__":
     try:
-        {"preflight": preflight, "check-sdk": check_sdk, "prepare": prepare,
+        {"preflight": preflight, "check-sdk": check_sdk, "prepare": prepare, "check-project": check_project,
          "verify": verify, "upload": upload, "cleanup": cleanup}[sys.argv[1]]()
     except (ValueError, KeyError, IndexError, subprocess.CalledProcessError) as error:
         # Never stringify subprocess errors: their argument list can contain passwords.
