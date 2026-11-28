@@ -20,7 +20,7 @@ Performed in GitHub Actions after publication to [Jwillebr/PeaceCall](https://gi
 - Passed: [native workflow](https://github.com/Jwillebr/PeaceCall/actions/runs/46194826406) on a hosted Mac: 15 Swift tests with zero failures, Xcode project generation, unsigned simulator compilation of the app and Call Directory extension, and optional reporting extension typecheck.
 - No Apple signing credentials were uploaded. Swift/Xcode still do not run locally on the Windows laptop; the native validation used GitHub's hosted macOS runner.
 
-Still **not performed**: signing, installation, physical iPhone tests, and carrier coverage verification.
+At initial publication, signing and device testing were still outstanding. Signing was subsequently verified as recorded below; upload, installation, physical iPhone tests, and carrier coverage verification remain outstanding.
 
 ## TestFlight preparation
 
@@ -32,5 +32,13 @@ Still **not performed**: signing, installation, physical iPhone tests, and carri
 - Prepared: manually dispatched signing/export/upload workflow with temporary runner keychain, two explicit distribution profiles, exported signature/entitlement validation, optional App Store Connect upload, and cleanup. Actual certificate import, signed archive/export, upload, Apple processing, and TestFlight installation are **not verified yet** because the Apple-issued signing credentials have not been supplied.
 
 Certificate setup progressed after that preparation: the Apple Distribution certificate downloaded from Apple was checked against both the CSR and the encrypted local private key, and its team matches `Y5C28FM2D3`. The password-protected distribution identity and its password were stored successfully in the repository's encrypted `APPLE_DISTRIBUTION_P12_BASE64` and `APPLE_DISTRIBUTION_P12_PASSWORD` secrets. The certificate-only helper path was executed successfully. App/extension profiles and the App Store Connect upload API key are still missing, so signed archive/export, upload, and installation remain unverified.
+
+## First signed archive and export
+
+- Both Apple-issued App Store Connect profiles were validated against their explicit bundle identifiers, team, shared App Group, expiration dates, and the same distribution certificate, then stored as encrypted GitHub secrets.
+- Corrected Windows PKCS#12 export compatibility for macOS Keychain import and overrode XcodeGen's device-specific development signing identity at both Release targets.
+- Passed: [signed workflow run 46200565330](https://github.com/Jwillebr/PeaceCall/actions/runs/46200565330), including resolved target signing settings, signed device archive, App Store Connect IPA export, and signature/identifier/App Group verification for both the app and extension.
+- Artifact `PeaceCall-signed-3-1` was retained for seven days. Temporary runner signing material was cleaned up successfully.
+- Upload was explicitly disabled for this validation run. App Store Connect upload/API key setup, Apple processing, TestFlight installation, and physical device/carrier behavior remain unverified.
 
 No carrier compatibility, spam-detection accuracy, report-delivery guarantee, App Store readiness, or Apple live-lookup approval has been established. Use the Mac build steps and device test checklist before distribution.
