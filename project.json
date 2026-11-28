@@ -13,6 +13,7 @@
       "sources": ["App", "Core", "Shared", { "path": "Config/PrivacyInfo.xcprivacy", "buildPhase": "resources" }],
       "settings": { "base": {
         "PRODUCT_BUNDLE_IDENTIFIER": "$(PEACE_CALL_BUNDLE_ID)",
+        "TARGETED_DEVICE_FAMILY": "1",
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "INFOPLIST_FILE": "Config/App-Info.plist",
         "CODE_SIGN_ENTITLEMENTS": "Config/Shared.entitlements"
@@ -24,6 +25,7 @@
       "sources": ["CallDirectory", "Core", "Shared"],
       "settings": { "base": {
         "PRODUCT_BUNDLE_IDENTIFIER": "$(PEACE_CALL_BUNDLE_ID).CallDirectory",
+        "TARGETED_DEVICE_FAMILY": "1",
         "INFOPLIST_FILE": "Config/CallDirectory-Info.plist",
         "CODE_SIGN_ENTITLEMENTS": "Config/Shared.entitlements",
         "APPLICATION_EXTENSION_API_ONLY": "YES", "SKIP_INSTALL": "YES"

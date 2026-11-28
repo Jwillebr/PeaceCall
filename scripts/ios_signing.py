@@ -183,6 +183,7 @@ def check_project():
         settings = next(item["buildSettings"] for item in entries if item["target"] == target)
         required = {"CODE_SIGN_STYLE": "Manual", "CODE_SIGN_IDENTITY": expected["identity"],
                     "DEVELOPMENT_TEAM": expected["team"], "PRODUCT_BUNDLE_IDENTIFIER": bundle,
+                    "TARGETED_DEVICE_FAMILY": "1",
                     "PROVISIONING_PROFILE_SPECIFIER": expected["profiles"][bundle]}
         for key, value in required.items():
             if settings.get(key) != value:
@@ -212,6 +213,8 @@ def verify():
             info = plistlib.loads((target / "Info.plist").read_bytes())
             if info.get("CFBundleIdentifier") != identifier:
                 raise ValueError("Exported target has the wrong bundle identifier.")
+            if info.get("UIDeviceFamily") != [1]:
+                raise ValueError("Exported app and extension must target iPhone only.")
             entitlements = plistlib.loads(command("codesign", "-d", "--entitlements", ":-", target, capture=True))
             if expected["group"] not in entitlements.get("com.apple.security.application-groups", []) or entitlements.get("com.apple.developer.team-identifier") != expected["team"]:
                 raise ValueError("Signed app or extension is missing the expected App Group or team entitlement.")
