@@ -1,5 +1,7 @@
 # Peace Call
 
+**Product scope:** the goal is automatic spam identification and fewer unwanted calls and voicemails. The installed TestFlight build currently provides saved-list matching only; it does not yet achieve that goal. See [automatic protection requirements and platform constraints](docs/AUTOMATIC-PROTECTION.md) before extending the prototype.
+
 **Using a Windows laptop? Start with [WINDOWS-START-HERE.md](WINDOWS-START-HERE.md).** Double-click `Start-PeaceCall.cmd` for the local simulator. It needs no Mac, account, package installation, or server. It simulates the blocking decisions; it cannot block real iPhone calls.
 
 **To sign and install on an iPhone from Windows**, follow [TestFlight setup](docs/TESTFLIGHT-FROM-WINDOWS.md). The GitHub-hosted Mac workflow has signed, exported, and uploaded the app and extension successfully. Internal TestFlight assignment and physical iPhone installation/testing remain the next steps.
@@ -8,7 +10,7 @@ To get the project from GitHub, run `git clone https://github.com/Jwillebr/Peace
 
 A native iPhone starter for a quieter phone, using SwiftUI, CallKit, and an optional IdentityLookupUI reporting extension. U.S./Canada first; iOS 17 or later. Working name only; availability has not been checked.
 
-**Status:** source published at [Jwillebr/PeaceCall](https://github.com/Jwillebr/PeaceCall). GitHub Actions passed 27 Windows model tests and 15 native Swift tests. A hosted Mac successfully generated the Xcode project, built the app and Call Directory extension, and typechecked the optional reporting extension. The [successful upload run](https://github.com/Jwillebr/PeaceCall/actions/runs/46201676941) verified signatures, App Group entitlements, and iPhone-only device families, then passed Apple's binary validation and upload. Internal TestFlight assignment, installation, and physical iPhone tests remain outstanding. No production spam database, reporting server, or Apple live-lookup approval is included. This is a development starter, not a released spam protection service.
+**Status:** source published at [Jwillebr/PeaceCall](https://github.com/Jwillebr/PeaceCall). GitHub Actions passed 27 Windows model tests and 15 native Swift tests. A hosted Mac successfully generated the Xcode project, built the app and Call Directory extension, and typechecked the optional reporting extension. The [successful upload run](https://github.com/Jwillebr/PeaceCall/actions/runs/46201676941) verified signatures, App Group entitlements, and iPhone-only device families, then passed Apple's binary validation and upload. Apple processing completed and the user confirmed installation on an iPhone through TestFlight. Real call-blocking effectiveness and carrier/voicemail behavior have not been verified. No production spam database, campaign detector, reporting server, or Apple live-lookup approval is included. This is a development starter, not a released spam protection service.
 
 ## What this build implements
 
