@@ -2,6 +2,13 @@
 
 The product goal is fewer unwanted rings and unwanted voicemails without requiring people to add numbers one by one. The installed TestFlight build proves the native extension and delivery pipeline; it does not yet meet that product goal. A maintained reputation source and an appropriate path to call/voicemail evidence are missing.
 
+## Confirmed user constraints
+
+- Carrier: Verizon. Plan described by the user as unlimited; exact tier, personal/business status, and line-specific feature availability are not verified.
+- No paid screening subscription. Do not propose a paid routed-call service as the selected product architecture, purchase numbers, start paid trials, or change call forwarding.
+- Development continues from Windows using hosted Mac builds where needed.
+- The installed app must not be represented as an automatic detector until a real reputation source and update path are connected and evaluated.
+
 ## Required behavior
 
 - Identify known unwanted callers automatically through maintained, licensed reputation intelligence. End users should not need to build or import their own spam database.
@@ -30,7 +37,15 @@ For service-side screening, evaluate a test number before changing anyone's exis
 
 Streaming caller speech for classification requires an answered screening interaction. A network-level reject based on an existing reputation lookup is a different operation. Do not describe a service that has already answered and listened as rejecting the call before answer. Spam voicemail suppression also requires control over the relevant mailbox; routing a call through a service does not automatically eliminate every carrier voicemail path.
 
-Provider-specific carrier support, caller disclosure, recording/transcription handling, retention/deletion, recurring costs, availability/failure behavior, and delivery of legitimate calls remain design decisions. The user has not yet selected a screening provider, authorized a subscription, or authorized any forwarding change. No account or routing change has been made.
+Provider-specific carrier support, caller disclosure, recording/transcription handling, retention/deletion, availability/failure behavior, and delivery of legitimate calls are dependencies of the service-side path. The user has declined paid screening, so that path is not selected. No account or routing change has been made.
+
+## Verizon's included protection and the product boundary
+
+Verizon documents a free Call Filter tier for eligible compatible monthly/prepaid lines. Its My Verizon instructions include selecting whether filtered calls go to voicemail or are terminated. The FAQ also distinguishes termination from its default voicemail handling. Check the user's actual line UI before claiming availability or changing settings; an unlimited-plan description alone does not establish every feature entitlement. Business/prepaid access paths may differ.
+
+This is Verizon's own network protection, not a Peace Call capability. No supported integration for Peace Call to control these account settings or reuse Verizon's reputation database has been established. Do not claim our iPhone extension can terminate Verizon voicemail or report carrier-blocked counts. See [the free Verizon setup guide](VERIZON-FREE-PROTECTION.md) for the documented user-controlled settings.
+
+For a no-subscription Peace Call feature, investigate an appropriately licensed, maintained reputation source and automatic list updates within the existing native call path. Data access/hosting terms and quality must be established first; publicly reported or user-suspected numbers are not independently verified spam. A community feed is not automatically free to operate, reliable, or sufficiently reviewed for automatic blocking. Fresh-number script recognition remains unavailable without access to the relevant speech. No such feed has been connected or selected.
 
 ## Campaign evidence and decision policy
 
@@ -40,13 +55,12 @@ Once representative, consented samples are available, test transcript similarity
 
 Campaign evidence must include provenance, sample count, decision reason, timestamps/expiry, exclusions, and a correction route. Evaluate matching on held-out wording and legitimate lookalikes, not only the same examples used to define a campaign. Avoid a numeric probability unless the classifier has been calibrated and evaluated on representative data.
 
-## Work that depends on the user's next answers
+## Next work within the confirmed constraints
 
-1. Establish the current carrier/plan, whether changing call routing is acceptable, and a budget before selecting a paid service.
-2. If staying with native cellular calls, select a reputation-data source and build an automatic update path; label the remaining audio/voicemail limitations clearly. Do not present a transcript importer as a solution to automatic native screening.
-3. If service-side screening is acceptable, prepare a concrete call flow and cost estimate using a test number, then test legitimate delivery, false blocks, and mailbox routing before touching the user's primary number.
-4. Obtain representative voicemail text/audio through an authorized path and build/evaluate campaign matching. The provided summary alone cannot establish script fingerprints.
-5. Release another iPhone build only when a working, connected protection feature is available. A renamed manual-list screen or another synthetic demo would not meet this requirement.
+1. Check the user's included Verizon Call Filter and whether its Terminate option is available. Let the account owner manage the actual line setting and verify results without starting a paid upgrade.
+2. Assess a no-subscription reputation-data source for licensing, freshness, coverage, and evidence quality before building its automatic update path. Retain the documented audio/voicemail limitations. Do not present a transcript importer as automatic native screening.
+3. Use representative voicemail text/audio only through an authorized path to evaluate campaign analysis. The supplied summary cannot establish script fingerprints or enable pre-ring analysis of native cellular calls.
+4. Release another iPhone build only when a working, connected protection feature is available. A renamed manual-list screen or another synthetic demo would not meet this requirement.
 
 ## Primary references reviewed November 28, 2026
 

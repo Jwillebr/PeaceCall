@@ -2,6 +2,8 @@
 
 **Product scope:** the goal is automatic spam identification and fewer unwanted calls and voicemails. The installed TestFlight build currently provides saved-list matching only; it does not yet achieve that goal. See [automatic protection requirements and platform constraints](docs/AUTOMATIC-PROTECTION.md) before extending the prototype.
 
+**Confirmed cost constraint:** no paid screening subscription. For the user's Verizon line, [check the documented included Call Filter and Terminate controls](docs/VERIZON-FREE-PROTECTION.md). Those are carrier features, not capabilities currently implemented by Peace Call. The app's automatic reputation-data source remains unselected.
+
 **Using a Windows laptop? Start with [WINDOWS-START-HERE.md](WINDOWS-START-HERE.md).** Double-click `Start-PeaceCall.cmd` for the local simulator. It needs no Mac, account, package installation, or server. It simulates the blocking decisions; it cannot block real iPhone calls.
 
 **To sign and install on an iPhone from Windows**, follow [TestFlight setup](docs/TESTFLIGHT-FROM-WINDOWS.md). The GitHub-hosted Mac workflow has signed, exported, and uploaded the app and extension successfully. Internal TestFlight assignment and physical iPhone installation/testing remain the next steps.
